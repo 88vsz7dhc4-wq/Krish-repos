@@ -19,7 +19,7 @@ z=np.load('stems.npz');b,dr,wet,fx,ir=[z[k].astype(float) for k in('b','dr','wet
 music=b+dr+wet*.75;music=np.stack([hp(music[:,i],28) for i in(0,1)],1)
 from scipy.signal import resample_poly
 vo=bus();gate=np.zeros(N);V='af_heart'
-cues=[(0,.75),(1,st['B']+.55),(2,st['C']+.95),(3,st['E']+1.0),(4,st['G']+1.55),(5,st['G']+5.35)]
+cues=[(0,.75),(1,st['B']+.55),(2,st['C']+.95),(3,st['E']+1.75),(4,st['G']+1.55),(5,st['G']+5.35)]
 for i,t0 in cues:
     a,sr=sf.read(f'vo_{V}_{i}.wav');a=resample_poly(a,2,1) if sr==24000 else a;a=hp(a,85);a=a+.18*bp(a,2500,6000);r=np.sqrt((a[abs(a)>.02]**2).mean());a=a/r*.115;a=np.tanh(a*1.6)/1.6
     add(vo,a,t0);j=int((t0-.12)*SR);gate[max(j,0):j+len(a)+int(.25*SR)]=1
