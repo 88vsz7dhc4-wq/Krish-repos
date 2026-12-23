@@ -10,6 +10,7 @@ Procedural pipeline for the 31 s, 1080p / 24 fps film. All tools are free and op
 | Hand-drawn ink characters | `draw.py` | NumPy / OpenCV |
 | 3D set, water, caustics, shots A-G | `lib.py`, `shots.py`, `final.sh` | Blender Cycles (`pip install bpy`) |
 | AI voiceover | `tts.py` | Kokoro (GitHub: thewh1teagle/kokoro-onnx) |
+| Pen timing (strokes and lifts) | `sched.py` | NumPy |
 | Original score, foley, mix | `music.py`, `mix.py` | NumPy / SciPy |
 | Edit, grade, titles, encode | `post.py` | OpenCV, FFmpeg |
 

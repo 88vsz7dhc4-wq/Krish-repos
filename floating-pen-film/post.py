@@ -39,10 +39,10 @@ TT=[Title(18,cut['B']-3,text(['Draw','something','small.'],B6(74),NAVY,120,960))
     Title(cut['B']+13,cut['C']-3,text(['Add','water.'],B6(74),NAVY,120,960)),
     Title(cut['C']+22,cut['D']-3,text(['Watch','it','come','alive.'],B6(74),NAVY,1800,960,'r',shadow=.45,sc=(232,246,248))),
     Title(cut['E']+54,cut['F']-1,text(['8','colors.'],B6(96),NAVY,W/2,152,'c')),
-    Title(G+118,TOT+99,text(['Draw','it.'],B6(150),NAVY,1010,395),4,20,34),
-    Title(G+134,TOT+99,text(['Float','it.'],B6(150),INKO,1010,548),4,20,34),
-    Title(G+158,TOT+99,text(['ACCURA','FLOATING','PEN'],O5(38),NAVY,1016,640,track=5),2,18,14),
-    Title(G+166,TOT+99,text(['Water','painting','pen','set','·','8','colors','·','AC-422'],O4(32),NAVY,1016,692),1,18,12)]
+    Title(G+130,TOT+99,text(['Draw','it.'],B6(150),NAVY,1010,395),4,20,34),
+    Title(G+144,TOT+99,text(['Float','it.'],B6(150),INKO,1010,548),4,20,34),
+    Title(G+164,TOT+99,text(['ACCURA','FLOATING','PEN'],O5(38),NAVY,1016,640,track=5),2,18,14),
+    Title(G+171,TOT+99,text(['Water','painting','pen','set','·','8','colors','·','AC-422'],O4(32),NAVY,1016,692),1,18,12)]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);rr=((xx-W/2)/(W/2))**2*.75+((yy-H/2)/(H/2))**2*.6;VIG=(1-.17*np.clip(rr,0,1.4)**1.5)[...,None]
 rng=np.random.default_rng(0);GR=[cv2.GaussianBlur(rng.normal(size=(H,W)).astype(np.float32),(0,0),.7) for _ in range(6)]
 TINT=dict(A=(1.0,.995,1.0),B=(1.0,.986,1.006),C=(1.0,.974,1.012),D=(1.0,.974,1.012),E=(1.0,.985,1.01),F=(1.0,.992,1.0),G=(1.0,.985,1.01));GAIN=dict(F=1.09)

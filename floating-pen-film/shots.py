@@ -21,13 +21,11 @@ def shotA():
     p=pen(4,False);P=drawpath();T=P[:,0]
     # gap detection & retime: line work only
     c=cam(62,9);tend=0.4593
-    def tip(t):
-        i=min(np.searchsorted(T,t),len(T)-1);j=max(i-1,0);q=0 if T[i]==T[j] else (t-T[j])/(T[i]-T[j]);q=min(max(q,0),1);g=T[i]-T[j]
-        x,y=art2w(P[j,1]+(P[i,1]-P[j,1])*q,P[j,2]+(P[i,2]-P[j,2])*q);return x,y,(math.sin(math.pi*q)*.55 if g>.0022 else 0)
-    def T_at(f):
-        x=f/(N-1);return tend*(.10+.90*(x*.72+.28*ss(0,1,x)))
+    Z=np.load(D+'sched.npz');SC=Z['o'];F0=int(Z['F0']);SUB=int(Z['SUB'])
+    def tip(f):
+        t,u,v,z=SC[min(max(int(round((f-F0)*SUB)),0),len(SC)-1)];x,y=art2w(u,v);return t,x,y,z
     def up(f):
-        t=T_at(f);a.T.default_value=t;x,y,z=tip(t);x0,y0,_=tip(max(t-.012,0));p.location=(x,y,floorz(x,y)+.012+z)
+        t,x,y,z=tip(f);a.T.default_value=t;_,x0,y0,_=tip(f-2.5);p.location=(x,y,floorz(x,y)+.012+z)
         tilt=math.radians(38);az=math.radians(52)+.05*math.sin(f*.09)+(x-x0)*.05
         ax=Vector((math.cos(az)*math.sin(tilt),math.sin(az)*math.sin(tilt),math.cos(tilt)));p.rotation_mode='QUATERNION';p.rotation_quaternion=ax.to_track_quat('Z','Y')
         e=ss(-.25,1.1,f/(N-1));k['gl'].default_value=(f*.004,0,0)

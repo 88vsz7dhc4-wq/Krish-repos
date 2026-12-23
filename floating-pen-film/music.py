@@ -68,9 +68,8 @@ for i,m in enumerate([38,50,57,62,66,69,74,78,81]):
 # ---- foley
 fx=bus()
 # marker: follows real nib speed
-P=np.load('path_hero.npy');end=.459
-sp=np.diff(P[:,0],prepend=P[0,0]);d=st['B'];t=T(d);u=np.interp(t+7/24,np.linspace(0,112/24,112),[end*(.10+.90*(z*.72+.28*(lambda q:q*q*q*(q*(q*6-15)+10))(z))) for z in np.linspace(0,1,112)])
-idx=np.clip(np.searchsorted(P[:,0],u),1,len(P)-1);gap=np.convolve(((P[idx,0]-P[idx-1,0])<.0022).astype(float),np.ones(700)/700,'same')
+P=np.load('path_hero.npy');SC=np.load('sched.npz')['o'];d=st['B'];t=T(d);k_=np.clip((t*24*20).astype(int),0,len(SC)-1);u=SC[k_,0]
+idx=np.clip(np.searchsorted(P[:,0],u),1,len(P)-1);down=(SC[k_,3]<.01)&(k_<len(SC)-20*12);gap=np.convolve(down.astype(float),np.ones(500)/500,'same')
 dx=np.gradient(P[:,1]);dy=np.gradient(P[:,2]);an=np.unwrap(np.arctan2(dy,dx));cur=np.abs(np.gradient(an));cu=np.interp(idx,np.arange(len(P)),np.convolve(cur,np.ones(9)/9,'same'));cu=np.convolve(cu,np.ones(1200)/1200,'same')
 nz=rng.normal(size=len(t));mk=(bp(nz,1700,4300)*.8+bp(nz,350,800)*.9)*gap*(.55+.45*np.clip(1-cu*3,0,1))*(1+.35*np.sin(2*np.pi*7.3*t+3*np.sin(2*np.pi*1.1*t)));mk*=np.minimum(t/.1,1)*np.minimum((d-t)/.06,1);add(fx,mk,0,.085,.1)
 for i in np.where((np.diff(gap>.5)))[0]:
