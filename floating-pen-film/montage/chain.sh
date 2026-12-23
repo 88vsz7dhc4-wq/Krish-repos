@@ -1,7 +1,7 @@
 #!/bin/bash
 cd "$(dirname "$0")"; unset IN OD CS SRC EXT SC
 while ! grep -q ALLDONE render.log; do sleep 3; done
-python3 shots2.py a final 39:40 100 4 2>&1 | grep -E "FRAME|Error"
+for k in 'a 39:40' 'b 0:60' '8 0:48'; do set -- $k; python3 shots2.py $1 final $2 100 4 2>&1 | grep --line-buffered -E "FRAME|Error"; done
 python3 - <<'P' || exit 1
 import os,sys
 from comp import path

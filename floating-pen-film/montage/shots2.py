@@ -141,7 +141,7 @@ def S7(k):
     bg=mat('bg',col,.6);prof=[(-40,0),(-12,0)]+[(-12+8*math.sin(a),8-8*math.cos(a)) for a in np.linspace(.1,1.5,12)]+[(-4,40)];v=[];F=[]
     for y,z in prof:v+=[(-60,y+16,z),(60,y+16,z)]
     F=[(2*j,2*j+1,2*j+3,2*j+2) for j in range(len(prof)-1)];mesh('cyc',v,F,None,bg,True)
-    tc=mat('num',tuple(min(1,.5*c+.5) for c in col[:3])+(1,),.45);num=txt(str(k+1),17,(0,6.5,9.2),(math.pi/2,0,0),tc,.5,bev=.12);p=pen(i,k%2==0);a=Art(ARTOF[i],7.0,40);inkglow(a,.05);strip((-12,-12,20),(0,2,6),9,9,5200,(1,.97,.93));strip((13,2,14),(0,2,6),3,20,2600,(1,1,1));c=cam(50,8);tl=[.42,-.38,.30,-.46][k%4]
+    tc=mat('num',tuple(min(1,.5*c+.5) for c in col[:3])+(1,),.45);num=txt(str(k+1),17,(0,6.5,9.2),(math.pi/2,0,0),tc,.5,bev=0. if k==7 else .12);p=pen(i,k%2==0);a=Art(ARTOF[i],7.0,40);inkglow(a,.05);L_=[strip((-12,-12,20),(0,2,6),9,9,5200,(1,.97,.93)),strip((13,2,14),(0,2,6),3,20,2600,(1,1,1))];[setattr(q,'visible_camera',False) for q in L_];c=cam(50,8);tl=[.42,-.38,.30,-.46][k%4]
     def up(f):
         e=out((f+1)/6,3);sx=[-1,1][k%2];p.rotation_euler=(.15,tl*(1.5-.5*e) if k%2==0 else math.pi+tl*(1.5-.5*e),k+f*.12);L=13.3 if k%2==0 else 12.1;cx=sx*1.7;cz=9.2+(1-e)*3;R=Euler(p.rotation_euler).to_matrix()@Vector((0,0,L/2));p.location=Vector((cx,1.0,cz))-R
         num.scale=(1+.35*(1-e),)*3;num.location=(-sx*.9,6.5,9.0);ax=-sx*1.15;az=3.6-(1-e)*4;x,y=a.lx,a.ly;ro=-sx*.22+(1-e)*sx*.8;C,Sn=math.cos(ro),math.sin(ro);bend=.5*np.sin(a.u*4+f*.35);setv(a.o,ax+C*x-Sn*y,-3.2+bend,az+Sn*x+C*y);look(c,(0,-26+1.2*e,8.0),(0,0,7.3),(0,0,8),roll=sx*(.10-.07*e));c.data.dof.aperture_fstop=.2
@@ -158,8 +158,8 @@ def S8():
     strip((0,0,46),(0,0,0),26,26,30000,(.86,.97,1)).visible_glossy=False;strip((0,30,30),(0,0,-6),50,2,5000,(.8,.97,1));strip((-34,10,20),(0,0,-4),4,40,16000,(1,.70,.42));strip((34,-6,20),(0,0,-4),4,40,13000,(.4,.8,1));c=cam(30,9)
     def up(f):
         t=f/24;fa.data.foreach_set('value',foam(t));setv(w,X,Y,H(X,Y,t))
-        for a,r0,p0,ro in IT:
-            r=r0*(1-.16*t);an=p0+t*(15/(r**.95+1.5));a.place(r*math.cos(an),r*math.sin(an),an+math.pi/2+ro+math.pi,lambda x,y:H(x,y,t)+.12,0)
+        for lv,(a,r0,p0,ro) in enumerate(IT):
+            r=r0*(1-.16*t);an=p0+t*(15/(r**.95+1.5));a.place(r*math.cos(an),r*math.sin(an),an+math.pi/2+ro+math.pi,lambda x,y:H(x,y,t)+.12+.16*(lv*5%7),0)
         e=smooth(-4,50,f)**1.2;look(c,mixv((0,-30,40),(0,-6.5,13.5),e),mixv((0,-1,-2),(0,.8,-12),e),(0,-6,-2),roll=.25+1.15*e);c.data.dof.aperture_fstop=.22
     return s,N,up
 def bset(exp=.1):
@@ -172,8 +172,8 @@ def S9():
         else:
             e=(f-24)/23;k.location=(9-16*e,-9,13);k.rotation_euler=(Vector((2-5*e,0,5))-k.location).to_track_quat('-Z','Y').to_euler();look(c,mixv((6.0,-9.5,3.6),(-1.5,-15,6.0),e),mixv((1.8,-1,5.4),(-.2,-1,6.2),e),mixv((2.4,-.6,5.4),(0,-1,6.2),e),roll=-.18+.14*e);c.data.lens=40;c.data.dof.aperture_fstop=.05
     return s,N,up
-def heroset():
-    s,b=bset(.12);halo(75,12,46,'#0b4b58',.9);strip((0,40,24),(0,0,6),40,8,15000,(.62,.92,1));strip((-20,8,16),(0,0,7),3,26,7500,(1,.74,.48)).visible_glossy=False;strip((20,8,16),(0,0,7),3,26,6500,(.45,.82,1)).visible_glossy=False;area((-9,-26,24),(0,0,8),9,9800,(1,.96,.91)).visible_glossy=False;strip((-26,10,10),(0,0,4),.5,26,1300,(1,.8,.55));strip((26,10,10),(0,0,4),.5,26,1300,(.5,.86,1));return s,b
+def heroset(side=True):
+    s,b=bset(.12);halo(75,12,46,'#0b4b58',.9);strip((0,40,24),(0,0,6),40,8,15000,(.62,.92,1)).visible_glossy=side;side or strip((0,42,15),(0,0,2),60,.7,420,(.66,.95,1));strip((-20,8,16),(0,0,7),3,26,7500,(1,.74,.48)).visible_glossy=False;strip((20,8,16),(0,0,7),3,26,6500,(.45,.82,1)).visible_glossy=False;area((-9,-26,24),(0,0,8),9,9800,(1,.96,.91)).visible_glossy=False;[setattr(q,'visible_glossy',side) for q in(strip((-26,10,10),(0,0,4),.5,26,1300,(1,.8,.55)),strip((26,10,10),(0,0,4),.5,26,1300,(.5,.86,1)))];return s,b
 def S10a():
     N=39;s,b=heroset();m,W=liquid('#cdeff3',.03,1.);h0=3.;wx,wy=176*.17,120*.17;fl=Fluid('crown',m,(-wx/2,-wy/2,-h0));sea(m,-wx/2,wx/2,-wy/2,wy/2,0);glowfloor(-8,'#11899c','#010709',26,1.1);c=cam(38,9)
     def up(f):
@@ -181,7 +181,7 @@ def S10a():
         look(c,(-2.5+sh*math.sin(f*9),-30.5-3.0*e+sh*math.cos(f*7),4.6+1.6*e),(0,0,8.0+sh*math.sin(f*11)*.5),(0,-1.5,7),roll=.05-.05*e+sh*.02*math.sin(f*5));c.data.dof.aperture_fstop=.12
     return s,N,up
 def S10b():
-    N=60;s,b=heroset();m,W=liquid('#cdeff3',.04,1.);w,X,Y=pool2(230,300,-34,34,-30,60,m);glowfloor(-8,'#0f7f92','#010709',27,1.1);wv=Waves(.05,6,1.3);c=cam(46,10)
+    N=60;s,b=heroset(False);m,W=liquid('#cdeff3',.04,1.);w,X,Y=pool2(230,300,-34,34,-30,60,m);glowfloor(-8,'#0f7f92','#010709',27,1.1);wv=Waves(.05,6,1.3);c=cam(46,10)
     for i in range(7):wv.ring(0,0,-.5+i*.42,.30*.86**i,2.6,8,.6)
     spec=[('hero',8.6,-7.6,-9.0,1),('butterfly',6.4,7.4,-9.6,0),('star',5.6,-10.8,1.5,0),('heart',4.6,.4,-13.2,0),('fish2',7.0,10.6,.5,1),('flower',6.2,10.0,9.5,0),('whale',8.4,-11.0,11,1),('moon',5.4,3.5,14.5,0)];A=[(Art(n,z,34),x,y,q,i*1.3) for i,(n,z,x,y,q) in enumerate(spec)];[inkglow(q[0],.12) for q in A]
     def up(f):

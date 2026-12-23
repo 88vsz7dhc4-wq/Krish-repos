@@ -36,7 +36,7 @@ def titles(i):
     t=i/24;L=np.zeros((H,W,4),np.float32);n=dict(fill=NAVY,edge=(255,255,255),ew=9)
     if 72<=i<121:line(L,t,'ONE',3.0,540,1300,205,**n,out=4.22);line(L,t,'PLATE.',3.42,540,1490,205,**n,out=4.22)
     pass
-    if 150<=i<192:line(L,t,'wait for it...',6.55,540,1420,104,500,out=7.72,mode='float',stag=.035)
+    if 150<=i<192:line(L,t,'wait for it...',6.55,400,1500,104,500,out=7.72,mode='float',stag=.035)
     if 286<=i<338:line(L,t,'DRAW',12.0,540,1130,250,edge=NAVY,ew=10,mode='slam',stag=0,out=13.78);line(L,t,'ANYTHING.',12.5,540,1345,186,edge=NAVY,ew=9,out=13.78)
     if i>=396:line(L,t,'Draw it.',16.62,540,232,158,out=None,mode='pop');line(L,t,'Float it.',17.30,540,400,158,mode='float',stag=.04)
     if i>=434:line(L,t,'Water Painting Pen Set',18.25,540,1500,70,500,mode='fade',stag=.012);line(L,t,'8 colors  AC-422',18.6,540,1578,54,400,mode='fade',stag=.012)
@@ -47,13 +47,14 @@ def curve(x,c):  # soft filmic S around mid grey, protects highlights
     p=.36;return np.where(x<p,p*(x/p)**c,1-(1-p)*((1-x)/(1-p))**(1+(c-1)*.55))
 def one(i):
     k=shot(i);g,sat,tn=GR[k];I=cv2.imread(f'{SRC}/{i:04d}.{EXT}');I=I if I.shape[1]==W else cv2.resize(I,(W,H),interpolation=cv2.INTER_CUBIC);x=(I.astype(np.float32)/255)**2.2*g
+    if k=='1':   # neutralise the mauve cast in the reflections, give them sparkle
+        mv=np.minimum(x[...,0],x[...,2]);q=np.clip((mv-x[...,1])/np.maximum(mv,.02)*5,0,1)[...,None];y=np.stack([mv*1.06,mv*1.03,mv*.90],-1)*1.30;x=x*(1-q)+y*q;mx=x.max(2);sa=(mx-x.min(2))/np.maximum(mx,.02);q=(np.clip((.72-sa)*7,0,1)*np.clip((x[...,2]-x[...,1])/np.maximum(mx,.02)*9,0,1))[...,None];y=np.stack([mx*1.04,mx,mx*.93],-1);x=x*(1-q)+y*q
     w,h=W//4,H//4;s=cv2.resize(x,(w,h),interpolation=cv2.INTER_AREA);lum=s.max(2);th=np.clip((lum-.62)/.5,0,1)[...,None]*s;bl=sum(a*cv2.GaussianBlur(th,(0,0),q*S/2) for q,a in((4,.20),(13,.15),(38,.13)))
     if k in'126ab8':st=cv2.blur(cv2.blur(np.clip(lum-.85,0,1),(int(120*S/2)|1,1)),(int(120*S/2)|1,1));bl+=cv2.GaussianBlur(st,(0,0),1.1)[...,None]*np.array([1.,.72,.38],np.float32)*.7
     x+=cv2.resize(bl.astype(np.float32),(W,H),interpolation=1)
     fl={48:.0,120:.55,121:.2,192:.95,193:.36,194:.12,384:.92,385:.26,386:.07,336:.45,337:.15,288:.5,289:.2,360:.4}.get(i,0)
-    if 240<=i<288 and (i-240)%6==0:fl=.38
+    if 240<=i<288 and (i-240)%6==0:fl=0
     x=x/(1+np.maximum(x-.8,0)*.55);x=x.clip(0,1)**(1/2.2);L=x@np.array([.0722,.7152,.2126],np.float32);x=L[...,None]+(x-L[...,None])*sat;x=curve(x.clip(0,1),1.13)
-    if k in'9ab':x*=1
     v=.38 if k in '3479' else 1.;x*=1-v*(1-VG);x=x+min(fl,1)*(np.array([.955,.985,1.],np.float32)-x)
     t=titles(i)
     if t[...,3].any():

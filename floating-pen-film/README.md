@@ -37,3 +37,5 @@ finished film. `rect.py` expects the photos as `p0.png` and `p2.png`; model weig
 Expects the first film's working folder (`lib.py`, textures, ink art, fonts) next to it as `../work`.
 
 `pitch/index.html` is the interactive pitch page. It expects `film.mp4` and `poster.jpg` beside it.
+
+`pitchvo.py` reads the pitch from the page and makes `pitch.mp3`. `qc.py` checks a finished film (frames, cuts, loudness, sound sync).

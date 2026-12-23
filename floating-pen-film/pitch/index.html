@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Accura Floating Pen pitch</title>
-<meta name="claude:search" content="An interactive product pitch for the Accura Floating Pen, a set of eight water painting pens. Visitors draw on a white dish with eight ink colors, press Add water, and the drawing lifts off and floats with live ripples. Bright yellow and navy page with a 20-second vertical product film, a short pitch to copy, how it works, and what is in the box. Also known as a sales page or product demo.">
+<meta name="claude:search" content="An interactive product pitch for the Accura Floating Pen, a set of eight water painting pens. Visitors draw on a white dish with eight ink colors, press Add water, and the drawing lifts off and floats with live ripples. Bright yellow and navy page with a 20-second vertical product film, a 30-second pitch to hear or copy, how it works, and what is in the box. Also known as a sales page or product demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
@@ -51,7 +51,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:24
 .why ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .why li,.why h2,.why h3{color:#2a0f00}.why h3{margin-bottom:8px}
 footer{background:var(--navy);color:#fff}footer p{margin-top:14px;color:#d9d8ff}
-@media(max-width:760px){#top .in,.film,.box,.steps,.why ul{grid-template-columns:minmax(0,1fr)}#top .stage{order:-1}.film video{max-width:380px;margin:auto}.steps svg{max-width:440px}#top p{margin-top:12px;font-size:17px}.pens{max-width:none}.pens button{height:84px}}
+@media(max-width:760px){#top .in,.film,.box,.why ul{grid-template-columns:minmax(0,1fr)}#top .stage{order:-1}.film video{max-width:380px;margin:auto}#top p{margin-top:12px;font-size:17px}.pens{max-width:none}.pens button{height:84px}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header class="band" id="top"><div class="in">
@@ -65,14 +66,14 @@ footer{background:var(--navy);color:#fff}footer p{margin-top:14px;color:#d9d8ff}
 <main>
 <section class="band deep"><div class="in film">
  <video id="film" src="film.mp4" poster="poster.jpg" controls playsinline preload="metadata" loop></video>
- <div><h2>The pitch, in forty seconds</h2>
+ <div><h2>The pitch, in thirty seconds</h2>
  <blockquote id="pitch">
   <p>This is a drawing. It took one pen, one plate and a few seconds.</p>
   <p>Now add water. The ink lets go of the plate and the whole picture floats, in one piece, like it just woke up.</p>
   <p>That is the Accura Floating Pen. Eight colors in one box. Draw a fish and it swims. Draw a boat and it sails. Draw your name and watch it drift.</p>
   <p>It is the kind of thing you show someone, then do all over again.</p>
   <p>Accura Floating Pen. Draw it. Float it.</p></blockquote>
- <div class="row"><button id="copy">Copy the pitch</button></div></div>
+ <div class="row"><button id="hear" aria-pressed="false">Hear the pitch</button><button id="copy">Copy the pitch</button><audio id="voice" src="pitch.mp3" preload="none"></audio></div></div>
 </div></section>
 <section class="band how"><div class="in"><h2>A drawing becomes a floating picture in three moves</h2>
  <div class="steps">
@@ -117,6 +118,7 @@ function play(list,then){if(wet)dry();S=[];paint();tip('');job={list,i:0,q:0,the
 $('undo').onclick=()=>{S.pop();paint()};$('clear').onclick=()=>{job=null;touched=true;dry()};$('water').onclick=()=>{touched=true;if(job){S=job.list.slice();job=null;paint()}wet?dry():pour(true)};
 $('again').onclick=()=>$('top').scrollIntoView();
 $('copy').onclick=async e=>{const t=[...$('pitch').children].map(p=>p.textContent).join('\n\n'),b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('pitch'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent='Copy the pitch',2200)};
+const vo=$('voice'),hb=$('hear'),hs=()=>{const on=!vo.paused&&!vo.ended;hb.textContent=on?'Pause the pitch':'Hear the pitch';hb.setAttribute('aria-pressed',on)};['play','pause','ended'].forEach(e=>vo.addEventListener(e,hs));hb.onclick=()=>{if(vo.paused){$('film').pause();vo.play().catch(()=>{hb.textContent='Sound is blocked here'})}else vo.pause()};$('film').addEventListener('play',()=>vo.pause());
 /* splash sound, made in the browser */
 function noise(){try{const a=new(window.AudioContext||webkitAudioContext),n=a.sampleRate*1.4,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/n;d[i]=(Math.random()*2-1)*Math.min(t*14,1)*(1-t)**2*.5}const s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(500,a.currentTime);f.frequency.exponentialRampToValueAtTime(2200,a.currentTime+1.2);v.gain.value=.35;s.connect(f).connect(v).connect(a.destination);s.start();for(let i=0;i<9;i++){const o=a.createOscillator(),e=a.createGain(),t=a.currentTime+.3+Math.random()*1.3,q=300+Math.random()*700;o.frequency.setValueAtTime(q,t);o.frequency.exponentialRampToValueAtTime(q*1.9,t+.09);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.09,t+.01);e.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(e).connect(a.destination);o.start(t);o.stop(t+.13)}}catch{}}
 /* ripple field */
