@@ -37,7 +37,7 @@ B6=lambda s:font('fredoka-latin-600',s);O4=lambda s:font('outfit-latin-400',s);O
 NAVY=(24,30,92);WH=(255,255,255);INKO=(240,84,10);G=cut['G']
 TT=[Title(18,cut['B']-3,text(['Draw','something','small.'],B6(74),NAVY,120,960)),
     Title(cut['B']+13,cut['C']-3,text(['Add','water.'],B6(74),NAVY,120,960)),
-    Title(cut['C']+22,cut['D']-3,text(['Watch','it','come','alive.'],B6(74),NAVY,120,960,shadow=.35,sc=(225,250,248))),
+    Title(cut['C']+22,cut['D']-3,text(['Watch','it','come','alive.'],B6(74),NAVY,1800,960,'r',shadow=.45,sc=(232,246,248))),
     Title(cut['E']+24,cut['F']-3,text(['8','colors.'],B6(96),NAVY,W/2,205,'c')),
     Title(G+118,TOT+99,text(['Draw','it.'],B6(150),NAVY,1010,395),4,20,34),
     Title(G+134,TOT+99,text(['Float','it.'],B6(150),INKO,1010,548),4,20,34),
@@ -48,7 +48,7 @@ rng=np.random.default_rng(0);GR=[cv2.GaussianBlur(rng.normal(size=(H,W)).astype(
 def grade(im,k,f,n):
     # gentle S-curve, warm highlights / teal shadows, halation bloom, vignette, fine grain
     l=im.mean(2,keepdims=True);im=im+.085*(im-.5)*(1-(2*im-1)**2)*2
-    im=im*np.float32([.985,1.0,1.015])+(1-l)**2*np.float32([.012,.004,-.006])
+    im=im*np.float32([1.0,.974,1.012])+(1-l)**2*np.float32([.012,.004,-.006])
     sm=cv2.resize(im.astype(np.float32),(W//4,H//4),interpolation=cv2.INTER_AREA);b=np.clip(sm-.80,0,1);b=cv2.GaussianBlur(b,(0,0),14)+.6*cv2.GaussianBlur(b,(0,0),4);im=im+cv2.resize(b,(W,H))*np.float32([.16,.22,.28])
     im=im*1.045;g=im.mean(2,keepdims=True);im=g+(im-g)*1.10
     return im*VIG
@@ -64,18 +64,20 @@ def frame(f):
     i=f-cut[k];im=load(k,a+i)
     im=grade(im,k,i,n)
     # short light-leak dissolve into the group shot and the hero
-    if k in 'DF' and i<5: im=im+(1-i/5)**2*.35
+    if k in 'DF' and i<9: im=im+(1-i/9)**2*.17
     for t in TT:im=t.draw(im,f)
     if f<10:im=1-(1-im)*ss(-3,10,f)       # opens from white
     if f>TOT-12:im=im+(1-im)*ss(TOT-12,TOT+2,f)*.0
     im=im+GR[f%6][...,None]*.0085
     return (im.clip(0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
+    R=(0,TOT)
+    if len(sys.argv)>3 and sys.argv[3]=='range':R=tuple(int(x) for x in sys.argv[4].split(':'))
     if len(sys.argv)>3 and sys.argv[3].startswith('still'):
         for f in sys.argv[4].split(','):cv2.imwrite(f'still_{int(f):04d}.png',frame(int(f)))
         sys.exit()
     from multiprocessing import Pool
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i','mix_m.wav','-c:v','libx264','-preset','slow','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','320k','-movflags','+faststart','-shortest',OUT],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-ss',str(R[0]/24),'-i','mix_m.wav','-c:v','libx264','-preset','slow','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','320k','-movflags','+faststart','-shortest',OUT],stdin=subprocess.PIPE)
     with Pool(4) as q:
-        for x in q.imap(frame,range(TOT),chunksize=4):p.stdin.write(x.tobytes())
-    p.stdin.close();p.wait();print(OUT,TOT,TOT/24)
+        for x in q.imap(frame,range(*R),chunksize=4):p.stdin.write(x.tobytes())
+    p.stdin.close();p.wait();print(OUT,R)
