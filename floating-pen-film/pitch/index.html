@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Accura Floating Pen pitch</title>
+<meta name="claude:search" content="An interactive product pitch for the Accura Floating Pen, a set of eight water painting pens. Visitors draw on a white dish with eight ink colors, press Add water, and the drawing lifts off and floats with live ripples. Bright yellow and navy page with a 20-second vertical product film, a short pitch to copy, how it works, and what is in the box. Also known as a sales page or product demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffdf5e;--navy:#1b185c;--deep:#03303b;--orange:#f06408;--paper:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sun);color:var(--navy);font:17px/1.55 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,76px)}h2{font-size:clamp(30px,4.4vw,52px)}h3{font-size:22px}
+p{margin:0;max-width:60ch}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+button{font:600 17px/1 Fredoka,"Trebuchet MS",sans-serif;color:var(--navy);background:var(--paper);border:0;border-radius:999px;min-height:48px;padding:0 20px;cursor:pointer;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.deep :focus-visible{outline-color:#fff}
+button:disabled{opacity:.4;cursor:default;transform:none}
+/* demo */
+#top{padding-block:clamp(20px,3vw,44px)}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,64px);align-items:center}
+#top p{margin-top:18px;font-size:19px}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:min(660px,82vh);margin:auto}
+#dish{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;filter:drop-shadow(0 26px 26px #b57f0066)}
+#tip{position:absolute;left:50%;top:9%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:8px 18px;font-weight:500;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.pens{display:flex;gap:6px;margin-top:26px;max-width:460px}
+.pens button{flex:1;padding:0;height:104px;min-height:0;border-radius:12px 12px 16px 16px;position:relative;background:linear-gradient(90deg,#0003,#fff5 28%,#fff0 55%,#0003),var(--c);transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.pens button::after{content:"";position:absolute;inset:36px 0 auto;height:2px;background:#0003}
+.pens button[aria-checked=true]{transform:translateY(-16px)}
+.pens i{position:absolute;left:50%;bottom:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--k);box-shadow:0 0 0 3px #fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+#water{background:var(--navy);color:#fff;font-size:21px;min-height:60px;padding:0 32px}
+/* film */
+.deep{background:var(--deep);color:#eafcff}
+.film{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center}
+video{width:100%;display:block;border-radius:26px;background:#000;aspect-ratio:9/16;object-fit:cover}
+.film p{margin-top:18px;font-size:19px}.deep button{background:var(--sun)}
+.film blockquote{margin:0}
+/* how */
+.how{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:36px}
+.steps svg{width:100%;display:block;border-radius:24px;margin-bottom:16px}
+.note{margin-top:32px}
+/* box */
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.set{display:flex;gap:clamp(4px,.8vw,10px);height:clamp(230px,34vw,400px);align-items:flex-end}
+.set span{flex:1;border-radius:14px 14px 6px 6px;background:linear-gradient(90deg,#0004,#fff6 26%,#fff0 55%,#0003),var(--c);position:relative}
+.set span::after{content:"";position:absolute;left:0;right:0;top:34%;height:2px;background:#0003}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:24px 0 0}dt{font-weight:600}dd{margin:0}
+.why{background:var(--orange);color:#fff}.why h2{color:#fff}
+.why ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.why li,.why h2,.why h3{color:#2a0f00}.why h3{margin-bottom:8px}
+footer{background:var(--navy);color:#fff}footer p{margin-top:14px;color:#d9d8ff}
+@media(max-width:760px){#top .in,.film,.box,.steps,.why ul{grid-template-columns:minmax(0,1fr)}#top .stage{order:-1}.film video{max-width:380px;margin:auto}.steps svg{max-width:440px}#top p{margin-top:12px;font-size:17px}.pens{max-width:none}.pens button{height:84px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band" id="top"><div class="in">
+ <div><h1>Draw a fish. Add water. It floats away.</h1>
+  <p>Pick a pen and draw on the dish. Then add water and touch the surface to make waves.</p>
+  <div class="pens" role="radiogroup" aria-label="Ink color" id="pens"></div>
+  <div class="row"><button id="water">Add water</button><button id="undo">Undo</button><button id="clear">Clean dish</button></div>
+  <div class="row" id="pre" aria-label="Draw one for me"></div></div>
+ <div class="stage"><canvas id="dish" width="1024" height="1024" aria-label="A white dish you can draw on. After you add water, the drawing floats."></canvas><div id="tip" role="status">Draw here</div></div>
+</div></header>
+<main>
+<section class="band deep"><div class="in film">
+ <video id="film" src="film.mp4" poster="poster.jpg" controls playsinline preload="metadata" loop></video>
+ <div><h2>The pitch, in forty seconds</h2>
+ <blockquote id="pitch">
+  <p>This is a drawing. It took one pen, one plate and a few seconds.</p>
+  <p>Now add water. The ink lets go of the plate and the whole picture floats, in one piece, like it just woke up.</p>
+  <p>That is the Accura Floating Pen. Eight colors in one box. Draw a fish and it swims. Draw a boat and it sails. Draw your name and watch it drift.</p>
+  <p>It is the kind of thing you show someone, then do all over again.</p>
+  <p>Accura Floating Pen. Draw it. Float it.</p></blockquote>
+ <div class="row"><button id="copy">Copy the pitch</button></div></div>
+</div></section>
+<section class="band how"><div class="in"><h2>A drawing becomes a floating picture in three moves</h2>
+ <div class="steps">
+  <div><svg viewBox="0 0 320 240" role="img" aria-label="A pen drawing a fish on a white dish"><rect width="320" height="240" fill="#ffdf5e"/><ellipse cx="160" cy="180" rx="138" ry="42" fill="#d9a81f" opacity=".5"/><ellipse cx="160" cy="160" rx="138" ry="52" fill="#fff"/><ellipse cx="160" cy="158" rx="112" ry="38" fill="#eef1ee"/><g fill="#ffa143" stroke="#f06408" stroke-width="5" stroke-linejoin="round"><path d="M96 158q34-28 78 0q-44 28-78 0z"/><path d="M174 158l28-16v32z"/></g><circle cx="114" cy="154" r="4" fill="#f06408"/><g transform="rotate(38 202 142)"><path d="M197 116h10l-3 26h-4z" fill="#f06408"/><path d="M190 88h24l-5 30h-14z" fill="#fff"/><rect x="184" y="-40" width="36" height="130" rx="6" fill="#ffa143"/><rect x="190" y="-40" width="8" height="130" fill="#ffc788"/></g></svg><h3>Draw</h3><p>Use a smooth ceramic plate or spoon.</p></div>
+  <div><svg viewBox="0 0 320 240" role="img" aria-label="The fish drying on the dish"><rect width="320" height="240" fill="#b79ad8"/><ellipse cx="160" cy="180" rx="138" ry="42" fill="#7a5aa3" opacity=".5"/><ellipse cx="160" cy="160" rx="138" ry="52" fill="#fff"/><ellipse cx="160" cy="158" rx="112" ry="38" fill="#eef1ee"/><g fill="#ffa143" stroke="#f06408" stroke-width="5" stroke-linejoin="round"><path d="M96 158q34-28 78 0q-44 28-78 0z"/><path d="M174 158l28-16v32z"/></g><circle cx="114" cy="154" r="4" fill="#f06408"/><circle cx="160" cy="58" r="34" fill="#fff"/><path d="M160 38v20l13 9" fill="none" stroke="#1b185c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Let it dry</h3><p>Give the ink a moment to set.</p></div>
+  <div><svg viewBox="0 0 320 240" role="img" aria-label="Water in the dish and the fish floating on top"><rect width="320" height="240" fill="#4f8fd6"/><ellipse cx="160" cy="180" rx="138" ry="42" fill="#28558c" opacity=".6"/><ellipse cx="160" cy="160" rx="138" ry="52" fill="#fff"/><ellipse cx="160" cy="154" rx="122" ry="42" fill="#7fd6df"/><ellipse cx="152" cy="168" rx="60" ry="11" fill="#2c8b99" opacity=".45"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".85"><ellipse cx="160" cy="150" rx="84" ry="25"/><ellipse cx="160" cy="150" rx="106" ry="34" opacity=".5"/></g><g transform="translate(8 -18) rotate(-8 150 158)" fill="#ffa143" stroke="#f06408" stroke-width="5" stroke-linejoin="round"><path d="M96 158q34-28 78 0q-44 28-78 0z"/><path d="M174 158l28-16v32z"/><circle cx="114" cy="154" r="2" /></g></svg><h3>Add water slowly</h3><p>The drawing lifts off and floats on the surface.</p></div>
+ </div><p class="note">The pack also shows floating drawings being transferred to skin.</p></div></section>
+<section class="band"><div class="in box"><div class="set" id="set" role="img" aria-label="Eight capped pens in green, sage, lilac, aqua, orange, blush, yellow and blue"></div>
+ <div><h2>Eight pens in a box that shows them off</h2><dl><dt>Product</dt><dd>Accura Floating Pen, Water Painting Pen Set</dd><dt>Item</dt><dd>AC-422</dd><dt>Colors</dt><dd>8</dd><dt>Made for</dt><dd>Painting, marking, craftsmanship</dd><dt>Pack</dt><dd>Printed carton with a window, so shoppers see the real pens</dd></dl></div></div></section>
+<section class="band why"><div class="in"><h2>Why it sells itself</h2><ul>
+ <li><h3>The demo is the ad</h3><p>One plate and a glass of water show everything. It works at a counter, a class or a phone camera.</p></li>
+ <li><h3>It is made to be filmed</h3><p>A still drawing starts to move. That is a complete video in a few seconds, with a surprise at the end.</p></li>
+ <li><h3>It never runs out of ideas</h3><p>Every drawing is a new result, so the pens come out again after the first try.</p></li></ul></div></section>
+</main>
+<footer class="band"><div class="in"><h2>Draw it. Float it.</h2><p>Accura Floating Pen, Water Painting Pen Set, 8 colors. Ask for item AC-422.</p><div class="row"><button id="again">Back to the dish</button></div></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const INK=['#1c1c22','#1e9e52','#8642be','#14a5aa','#f06408','#f46096','#ffc814','#1870d6'],PEN=['#3a5441','#93a884','#b79ad8','#a3c3c1','#ffa143','#f3d3de','#f0df74','#4f8fd6'],NM=['Black','Green','Purple','Teal','Orange','Pink','Yellow','Blue'];
+$('pens').innerHTML=INK.map((k,i)=>`<button role="radio" aria-checked="${i==4}" aria-label="${NM[i]} ink" style="--c:${PEN[i]};--k:${k}"><i></i></button>`).join('');
+$('set').innerHTML=PEN.map((c,i)=>`<span style="--c:${c};height:${[88,96,91,100,94,98,90,97][i]}%"></span>`).join('');
+let col=4;const pb=[...$('pens').children];
+const pick=i=>{col=i;pb.forEach((b,k)=>{b.setAttribute('aria-checked',k==i);b.tabIndex=k==i?0:-1})};pick(4);
+pb.forEach((b,i)=>{b.onclick=()=>{pick(i);if(wet)dry()};b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+8)%8;pick(n);pb[n].focus()}}});
+/* strokes live in a 0..1 square; f = filled shape under the line */
+const arc=(x,y,rx,ry,a=0,b=6.2832,n=40)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return[x+rx*Math.cos(t),y+ry*Math.sin(t)]});
+const crv=(...p)=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;for(let k=0;k<10;k++){const t=k/10,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)])}}o.push(p[p.length-1]);return o};
+const PRE={
+ Fish:[{c:4,f:'#ffa143',p:crv([.26,.5],[.36,.38],[.5,.36],[.62,.44],[.68,.5],[.62,.56],[.5,.64],[.36,.62],[.26,.5])},{c:4,f:'#ffa143',p:crv([.67,.5],[.75,.41],[.8,.39],[.775,.5],[.8,.61],[.75,.59],[.67,.5])},{c:4,p:crv([.42,.4],[.45,.5],[.42,.6])},{c:4,p:crv([.53,.385],[.56,.5],[.53,.615])},{c:4,p:arc(.345,.47,.008,.008)},{c:4,p:crv([.315,.54],[.335,.555],[.36,.545])}],
+ Heart:[{c:5,f:'#f46096',p:crv([.5,.4],[.44,.32],[.34,.34],[.31,.45],[.38,.57],[.5,.68],[.62,.57],[.69,.45],[.66,.34],[.56,.32],[.5,.4])}],
+ Boat:[{c:7,f:'#4f8fd6',p:[[.3,.58],[.7,.58],[.62,.69],[.38,.69],[.3,.58]]},{c:0,p:[[.49,.58],[.49,.29]]},{c:4,f:'#ffa143',p:[[.52,.31],[.68,.53],[.52,.53],[.52,.31]]},{c:6,f:'#ffc814',p:[[.46,.36],[.34,.53],[.46,.53],[.46,.36]]}],
+ Butterfly:[{c:2,f:'#b57be0',p:crv([.49,.5],[.42,.36],[.3,.3],[.25,.4],[.33,.5],[.49,.51])},{c:2,f:'#b57be0',p:crv([.51,.5],[.58,.36],[.7,.3],[.75,.4],[.67,.5],[.51,.51])},{c:5,f:'#f46096',p:crv([.49,.53],[.36,.54],[.33,.64],[.41,.69],[.49,.56])},{c:5,f:'#f46096',p:crv([.51,.53],[.64,.54],[.67,.64],[.59,.69],[.51,.56])},{c:0,p:[[.5,.42],[.5,.63]]},{c:0,p:crv([.5,.42],[.47,.34],[.43,.31])},{c:0,p:crv([.5,.42],[.53,.34],[.57,.31])}]};
+$('pre').innerHTML=Object.keys(PRE).map(k=>`<button>${k}</button>`).join('');[...$('pre').children].forEach(b=>b.onclick=()=>play(PRE[b.textContent]));
+const D=1024,ink=document.createElement('canvas');ink.width=ink.height=D;const g=ink.getContext('2d',{willReadFrequently:true});
+let S=[],live=null,wet=0,want=0,front=0,sprites=[],dirty=true,job=null,touched=false;
+function stroke(s,q=1){const n=Math.max(1,Math.ceil((s.p.length)*q)),p=s.p.slice(0,n);if(s.f&&q>=1){g.fillStyle=s.f;g.beginPath();p.forEach((a,i)=>g[i?'lineTo':'moveTo'](a[0]*D,a[1]*D));g.fill()}g.strokeStyle=g.fillStyle=INK[s.c];g.lineWidth=19;g.lineCap=g.lineJoin='round';g.beginPath();p.forEach((a,i)=>g[i?'lineTo':'moveTo'](a[0]*D,a[1]*D));if(n==1)g.lineTo(p[0][0]*D+.1,p[0][1]*D);g.stroke()}
+function paint(){g.clearRect(0,0,D,D);S.forEach(s=>stroke(s));if(live)stroke(live);dirty=true;ui()}
+function ui(){$('undo').disabled=wet||!S.length;$('water').textContent=wet?'Draw again':'Add water';$('water').disabled=!wet&&!S.length}
+const tip=t=>{$('tip').textContent=t;$('tip').style.opacity=t?1:0};
+function dry(clean){want=wet=0;front=0;sprites.forEach(s=>gl&&gl.deleteTexture(s.t));sprites=[];h.fill(0);hp.fill(0);if(clean!==false){S=[]}paint();tip('Draw here')}
+function play(list,then){if(wet)dry();S=[];paint();tip('');job={list,i:0,q:0,then};if(calm){S=list.slice();job=null;paint();then&&then()}}
+$('undo').onclick=()=>{S.pop();paint()};$('clear').onclick=()=>{job=null;touched=true;dry()};$('water').onclick=()=>{touched=true;if(job){S=job.list.slice();job=null;paint()}wet?dry():pour(true)};
+$('again').onclick=()=>$('top').scrollIntoView();
+$('copy').onclick=async e=>{const t=[...$('pitch').children].map(p=>p.textContent).join('\n\n'),b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('pitch'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent='Copy the pitch',2200)};
+/* splash sound, made in the browser */
+function noise(){try{const a=new(window.AudioContext||webkitAudioContext),n=a.sampleRate*1.4,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/n;d[i]=(Math.random()*2-1)*Math.min(t*14,1)*(1-t)**2*.5}const s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(500,a.currentTime);f.frequency.exponentialRampToValueAtTime(2200,a.currentTime+1.2);v.gain.value=.35;s.connect(f).connect(v).connect(a.destination);s.start();for(let i=0;i<9;i++){const o=a.createOscillator(),e=a.createGain(),t=a.currentTime+.3+Math.random()*1.3,q=300+Math.random()*700;o.frequency.setValueAtTime(q,t);o.frequency.exponentialRampToValueAtTime(q*1.9,t+.09);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.09,t+.01);e.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(e).connect(a.destination);o.start(t);o.stop(t+.13)}}catch{}}
+/* ripple field */
+const N=128,h=new Float32Array(N*N),hp=new Float32Array(N*N),tx=new Uint8Array(N*N*4);let cur=h,prv=hp;
+function drop(x,y,a,r=4){const cx=x*N,cy=y*N;for(let j=Math.max(1,cy-r*2|0);j<Math.min(N-1,cy+r*2);j++)for(let i=Math.max(1,cx-r*2|0);i<Math.min(N-1,cx+r*2);i++){const d=((i-cx)**2+(j-cy)**2)/(r*r);cur[j*N+i]+=a*Math.exp(-d)}}
+function sim(){for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i,x=i/N-.5,y=j/N-.5;if(x*x+y*y>.2){prv[k]=0;continue}prv[k]=((cur[k-1]+cur[k+1]+cur[k-N]+cur[k+N])*.5-prv[k])*.986}[cur,prv]=[prv,cur]}
+const at=(x,y)=>{const i=Math.min(N-2,Math.max(1,x*N|0)),j=Math.min(N-2,Math.max(1,y*N|0)),k=j*N+i;return[cur[k+1]-cur[k-1],cur[k+N]-cur[k-N]]};
+/* split the drawing into separate floating films */
+function split(){const M=128,c=document.createElement('canvas');c.width=c.height=M;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(ink,0,0,M,M);const a=q.getImageData(0,0,M,M).data,L=new Int16Array(M*M),out=[];let id=0;
+ for(let s=0;s<M*M;s++){if(L[s]||a[s*4+3]<20)continue;id++;let st=[s],x0=M,x1=0,y0=M,y1=0,n=0;L[s]=id;while(st.length){const k=st.pop(),x=k%M,y=k/M|0;n++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const X=x+dx,Y=y+dy,m=Y*M+X;if(X>=0&&Y>=0&&X<M&&Y<M&&!L[m]&&a[m*4+3]>=20){L[m]=id;st.push(m)}}}
+  if(n<3)continue;const B=2,bx=Math.max(0,x0-B),by=Math.max(0,y0-B),bw=Math.min(M,x1+B+1)-bx,bh=Math.min(M,y1+B+1)-by,z=D/M,o=document.createElement('canvas');o.width=bw*z;o.height=bh*z;const w=o.getContext('2d');w.drawImage(ink,-bx*z,-by*z);
+  const im=c.getContext('2d').createImageData(bw,bh);for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){let on=0;for(let e=-1;e<=1&&!on;e++)for(let r=-1;r<=1;r++){const X=bx+i+r,Y=by+j+e;if(X>=0&&Y>=0&&X<M&&Y<M&&L[Y*M+X]==id){on=1;break}}im.data[(j*bw+i)*4+3]=on*255}
+  const m=document.createElement('canvas');m.width=bw;m.height=bh;m.getContext('2d').putImageData(im,0,0);w.globalCompositeOperation='destination-in';w.imageSmoothingEnabled=false;w.drawImage(m,0,0,o.width,o.height);
+  out.push({o,x:(bx+bw/2)/M,y:(by+bh/2)/M,w:bw/M,h:bh/M,r:0,vx:0,vy:0,vr:0,up:0,ph:Math.random()*6})}
+ return out.sort((a,b)=>b.w*b.h-a.w*a.h).slice(0,14)}
+function pour(snd){if(!S.length||wet)return;if(!gl){tip('This browser cannot show the water');return}if(snd)noise();wet=want=1;front=calm?1:0;sprites=split();sprites.forEach(s=>s.t=texture(s.o));ui();tip('Touch the water')}
+/* webgl */
+const cv=$('dish'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});
+const texture=(src,near)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!near);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
+let A,B,quad,mesh,mi,hT,iT;const Q=20,mv=new Float32Array((Q+1)*(Q+1)*4);
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);const u={};for(const n of['H','I','t','w','sh','lift'])u[n]=gl.getUniformLocation(p,n);return{p,u}}
+if(gl){
+ A=prog('attribute vec4 a;varying vec2 v;void main(){v=a.zw;gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0,1);}',`precision highp float;varying vec2 v;uniform sampler2D H;uniform float t,w;
+ float ca(vec2 p){p*=5.;float c=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){p=m*p+vec2(sin(p.y*1.4+t*.9),cos(p.x*1.3-t*.7))*.7;c+=1./(.35+abs(sin(p.x)+cos(p.y)))*.16;}return c;}
+ void main(){vec2 p=v*2.-1.;float r=length(p);float e=fwidthless(r);}`.replace('float e=fwidthless(r);',`
+ vec4 hh=texture2D(H,v);vec2 n=(hh.xy-.5)*2.;float out_=1.-smoothstep(.972,.980,r);
+ float rim=smoothstep(.86,.90,r);vec2 d=p/max(r,.001);float li=dot(d,normalize(vec2(-.55,-.8)));
+ vec3 c=mix(vec3(.965,.968,.955),vec3(.93,.935,.925),smoothstep(0.,.85,r));
+ float wall=smoothstep(.66,.88,r)*(1.-rim);c*=1.-wall*(.20*li+.04);c=mix(c,vec3(.985)+.05*li,rim);c-=smoothstep(.93,.98,r)*(.10-.10*li);
+ c+=.5*exp(-pow((r-.925)*70.,2.))*max(li,0.);
+ float edge=w*.90;float W=smoothstep(edge,edge-.012,r)*step(.001,w);
+ vec2 q=v+n*.06;float k=ca(q+n*.12);vec3 wc=mix(c,c*vec3(.60,.90,.94),.62+.25*smoothstep(.9,.2,r));wc*=.90+.20*k;wc+=vec3(.75,.95,1.)*(.22*hh.w);
+ float sp=pow(max(0.,1.-length(n-vec2(-.20,-.30))*1.8),7.);wc+=sp*.95;wc+=.10*smoothstep(.55,.0,length(p-vec2(-.42,-.5)+n*.8));
+ wc-=.16*exp(-pow((r-edge+.012)*60.,2.));wc+=.35*exp(-pow((r-edge+.032)*70.,2.))*max(0.,-li+.3);
+ c=mix(c,wc,W);gl_FragColor=vec4(c*out_,out_);`));
+ B=prog('attribute vec4 a;varying vec2 v,s;void main(){v=a.zw;s=a.xy;gl_Position=vec4(a.x*2.-1.,1.-a.y*2.,0,1);}',`precision highp float;varying vec2 v,s;uniform sampler2D I,H;uniform float sh,lift;
+ void main(){vec4 c=texture2D(I,v);if(sh>.5){float b=0.;for(int i=0;i<9;i++){float k=float(i)*.698;b+=texture2D(I,v+vec2(cos(k),sin(k))*.022).a;}gl_FragColor=vec4(0.,.10,.13,1.)*(b/9.)*.34*lift;return;}
+ vec2 n=(texture2D(H,s).xy-.5)*2.;float l=1.-dot(n,vec2(.5,.7))*.9*lift;float sp=pow(max(0.,1.-length(n-vec2(-.20,-.30))*1.8),7.);gl_FragColor=vec4(c.rgb*l+c.a*sp*.7*lift,c.a);}`);
+ quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,0,0,1,0,1,0,0,1,0,1,1,1,1,1]),gl.STATIC_DRAW);
+ mesh=gl.createBuffer();const ix=[];for(let j=0;j<Q;j++)for(let i=0;i<Q;i++){const k=j*(Q+1)+i;ix.push(k,k+1,k+Q+1,k+1,k+Q+2,k+Q+1)}mi=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+ hT=texture(null,1);iT=texture(ink);gl.enableVertexAttribArray(0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
+function sprite(s,t,ox,oy){const c=Math.cos(s.r),z=Math.sin(s.r),L=s.up;let k=0;for(let j=0;j<=Q;j++)for(let i=0;i<=Q;i++){const u=i/Q,v=j/Q;let x=(u-.5)*s.w,y=(v-.5)*s.h;const wv=u*u*Math.sin(t*3.2-u*4.2+s.ph)*.05*L*Math.min(1,s.w*2);y+=wv;const X=s.x+c*x-z*y,Y=s.y+z*x+c*y,n=at(X,Y);mv[k++]=X+ox+n[0]*.030*L;mv[k++]=Y+oy+n[1]*.030*L;mv[k++]=u;mv[k++]=v}gl.bindBuffer(gl.ARRAY_BUFFER,mesh);gl.bufferData(gl.ARRAY_BUFFER,mv,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);gl.drawElements(gl.TRIANGLES,Q*Q*6,gl.UNSIGNED_SHORT,0)}
+let last=0,seen=true;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(cv);
+function frame(ms){requestAnimationFrame(frame);if(!seen&&!job)return;const t=ms/1000,dt=Math.min(.033,t-last||.016);last=t;
+ if(job){const s=job.list[job.i];job.q+=dt*(s.f?1.7:4);g.clearRect(0,0,D,D);S.forEach(x=>stroke(x));stroke(s,Math.min(job.q,1));dirty=true;if(job.q>=1){S.push(s);job.i++;job.q=0;if(job.i>=job.list.length){const f=job.then;job=null;paint();f&&f()}}}
+ if(!gl){const c=cv.getContext('2d');if(c&&dirty){c.clearRect(0,0,D,D);c.fillStyle='#fff';c.beginPath();c.arc(D/2,D/2,D/2-12,0,7);c.fill();c.drawImage(ink,0,0);dirty=false}return}
+ if(wet){if(front<1){front=Math.min(1,front+dt*.62);const a=Math.random()*6.28,r=front*.36;drop(.5+Math.cos(a)*r,.5+Math.sin(a)*r,.16,3);if(front<.6)drop(.5+Math.random()*.03,.5,.22,3)}else if(!calm&&Math.random()<.018)drop(.2+Math.random()*.6,.2+Math.random()*.6,.22,3);sim();sim();
+  for(const s of sprites){const d=Math.hypot(s.x-.5,s.y-.5);if(front*.45>d*.8||front>=1)s.up=Math.min(1,s.up+dt*.8);const n=at(s.x,s.y),L=s.up;s.vx+=(-n[0]*.5+Math.sin(t*.35+s.ph)*.010-Math.cos(s.r)*.007)*dt*L;s.vy+=(-n[1]*.5+Math.cos(t*.29+s.ph*2)*.010)*dt*L;s.vr+=(Math.sin(t*.4+s.ph)*.05+(n[0]-n[1])*.8)*dt*L;const R=.45-Math.max(s.w,s.h)*.42;if(d>Math.max(R,.03)){const f=(d-Math.max(R,.03))*1.3*dt;s.vx-=(s.x-.5)/d*f;s.vy-=(s.y-.5)/d*f}for(const o of sprites)if(o!==s){const dx=s.x-o.x,dy=s.y-o.y,q=Math.hypot(dx,dy)+1e-4,m=(s.w+o.w+s.h+o.h)*.19;if(q<m){s.vx+=dx/q*(m-q)*.35*dt;s.vy+=dy/q*(m-q)*.35*dt}}const k=Math.exp(-dt*.9);s.vx*=k;s.vy*=k;s.vr*=k;s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=s.vr*dt}}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,m=k*4,ok=i&&j&&i<N-1&&j<N-1,x=ok?cur[k+1]-cur[k-1]:0,y=ok?cur[k+N]-cur[k-N]:0,l=ok?cur[k]*4-cur[k-1]-cur[k+1]-cur[k-N]-cur[k+N]:0;tx[m]=127.5+127*Math.max(-1,Math.min(1,x*2.6));tx[m+1]=127.5+127*Math.max(-1,Math.min(1,y*2.6));tx[m+2]=128;tx[m+3]=Math.max(0,Math.min(255,l*900))}
+ const Z=Math.min(1400,cv.clientWidth*Math.min(2,devicePixelRatio)|0);if(cv.width!=Z&&Z>50)cv.width=cv.height=Z;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,hT);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,tx);gl.activeTexture(gl.TEXTURE0);
+ gl.useProgram(A.p);gl.uniform1i(A.u.H,1);gl.uniform1f(A.u.t,calm?0:t);gl.uniform1f(A.u.w,wet?1-(1-front)**2:0);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ gl.useProgram(B.p);gl.uniform1i(B.u.H,1);gl.uniform1i(B.u.I,0);
+ if(!wet){gl.bindTexture(gl.TEXTURE_2D,iT);if(dirty){gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,ink);dirty=false}gl.uniform1f(B.u.sh,0);gl.uniform1f(B.u.lift,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ else for(const p of[1,0]){gl.uniform1f(B.u.sh,p);for(const s of sprites){gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform1f(B.u.lift,s.up);sprite(s,calm?0:t,p*.018*s.up,p*.034*s.up)}}}
+/* pointer */
+let pt=null;const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]},inside=p=>Math.hypot(p[0]-.5,p[1]-.5)<.42;
+cv.onpointerdown=e=>{const p=pos(e);if(!inside(p))return;touched=true;cv.setPointerCapture(e.pointerId);if(job){S=job.list.slice(0,job.i);job=null}pt=p;tip('');if(wet)drop(p[0],p[1],-.7,5);else{live={c:col,p:[p]};paint()}};
+cv.onpointermove=e=>{if(!pt)return;for(const q of e.getCoalescedEvents?.()||[e]){const p=pos(q);if(!inside(p))continue;const dx=p[0]-pt[0],dy=p[1]-pt[1],d=Math.hypot(dx,dy);if(d<.003)continue;if(wet){drop(p[0],p[1],-Math.min(.5,d*9),4);for(const s of sprites){const f=Math.exp(-((s.x-p[0])**2+(s.y-p[1])**2)/.03);s.vx+=dx*f*1.3;s.vy+=dy*f*1.3;s.vr+=((s.x-p[0])*dy-(s.y-p[1])*dx)*f*26}}else if(live)live.p.push(p);pt=p}if(live)paint()};
+cv.onpointerup=cv.onpointercancel=()=>{pt=null;if(live){S.push(live);live=null;paint()}};
+const start=d=>{if(d&&d.S&&d.S.length){S=d.S;touched=true;paint()}else play(PRE.Fish,()=>setTimeout(()=>{if(!touched&&!wet)pour(false)},900));ui()};
+window.claude?.hot?.snapshot?.(()=>({S:touched?S:[]}));window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+requestAnimationFrame(frame);
+}
+</script></body></html>
